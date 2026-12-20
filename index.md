@@ -16,5 +16,5 @@ Welcome to my home page!
 </p>
 
 <p>
-I am looking to do a PhD in Mathematical Logic, if you know of any opportunities - please contact me!
+This is a work in progress!!
 </p>
