@@ -14,26 +14,27 @@ nav_order: 1
 <div id="top-tracks">Loading...</div>
 
 <script>
-  const apiKey = "503ee6ce06f4bf25df8dac6f986aac51";  // replace with your key
-  const username = "hamtser"; // replace with your username
-  const url = `https://ws.audioscrobbler.com/2.0/?method=user.getTopTracks&user=${username}&period=3month&limit=5&api_key=${apiKey}&format=json`;
+  const username = "Hamtser";
+  const url = `https://api.listenbrainz.org/1/stats/user/${encodeURIComponent(username)}/recordings?range=this_year&count=5`;
+  const box = document.getElementById("top-tracks");
 
   fetch(url)
-    .then(response => response.json())
+    .then(response => {
+      if (response.status === 204) throw new Error("No stats yet");
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    })
     .then(data => {
-      const tracks = data.toptracks.track;
-      let html = "<ol>";
-      tracks.forEach(track => {
-        html += `<li>
-          <strong>${track.name}</strong> by ${track.artist.name} 
-          (${track.playcount} plays)
-        </li>`;
+      const list = document.createElement("ol");
+      data.payload.recordings.forEach(track => {
+        const item = document.createElement("li");
+        item.textContent = `${track.track_name} by ${track.artist_name} (${track.listen_count} plays)`;
+        list.appendChild(item);
       });
-      html += "</ol>";
-      document.getElementById("top-tracks").innerHTML = html;
+      box.replaceChildren(list);
     })
     .catch(error => {
-      document.getElementById("top-tracks").innerText = "Failed to load tracks 😢";
+      box.textContent = "Failed to load tracks 😢";
       console.error(error);
     });
 </script>
