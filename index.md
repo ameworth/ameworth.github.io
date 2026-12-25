@@ -24,5 +24,5 @@ If you are interested in chatting about projects pertaining to maths, logic, phi
 </p>
 
 $$
-T \vdash \perp
+\top \vdash \bot
 $$
