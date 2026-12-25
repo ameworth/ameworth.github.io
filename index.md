@@ -16,5 +16,13 @@ Welcome to my home page!
 </p>
 
 <p>
-This is a work in progress!!
+I'm currently a MSc Student in Mathematics and Logic at The University of Manchester. 
 </p>
+
+<p>
+If you are interested in chatting about projects pertaining to maths, logic, philosophy, and everything inbetween please reach out!
+</p>
+
+$$
+T \vdash \perp
+$$
