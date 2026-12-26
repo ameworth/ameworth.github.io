@@ -13,30 +13,33 @@ nav_order: 1
 
 <div id="top-tracks">Loading...</div>
 
-<script>
-  const username = "Hamtser";
-  const url = `https://api.listenbrainz.org/1/stats/user/${encodeURIComponent(username)}/recordings?range=this_year&count=5`;
-  const box = document.getElementById("top-tracks");
 
-  fetch(url)
-    .then(response => {
-      if (response.status === 204) throw new Error("No stats yet");
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response.json();
-    })
-    .then(data => {
-      const list = document.createElement("ol");
-      data.payload.recordings.forEach(track => {
-        const item = document.createElement("li");
-        item.textContent = `${track.track_name} by ${track.artist_name} (${track.listen_count} plays)`;
-        list.appendChild(item);
-      });
-      box.replaceChildren(list);
-    })
-    .catch(error => {
-      box.textContent = "Failed to load tracks 😢";
-      console.error(error);
-    });
+<script>
+  (async function() {
+    const username = 'Hamtser';
+    const range = 'this_month'; // Options: this_week, this_month, week, month
+    const limit = 5;           // Number of songs to display
+    const container = document.getElementById('lb-top-tracks');
+
+    try {
+      const response = await fetch(`https://listenbrainz.org{username}/recordings?range=${range}&count=${limit}`);
+      const data = await response.json();
+      const tracks = data.payload?.recordings;
+
+      if (!tracks || tracks.length === 0) {
+        container.innerHTML = '<p>No recent listening stats available.</p>';
+        return;
+      }
+
+      const listItems = tracks.map(track => 
+        `<li><strong>${track.track_name}</strong> — ${track.artist_name} (${track.listen_count} plays)</li>`
+      ).join('');
+
+      container.innerHTML = `<ol>${listItems}</ol>`;
+    } catch (error) {
+      container.innerHTML = '<p>Could not load ListenBrainz stats.</p>';
+    }
+  })();
 </script>
 
 
