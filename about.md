@@ -9,10 +9,7 @@ nav_order: 1
  I am a Masters student in Pure Mathematics and Mathematical Logic at the University of Manchester, with interest in logic, computer science, and philosophy. Before that I did a BSc in Mathematics at UCL. I'm particularly interested in proof theory and formal methods with emphasis on resolution. I basically like anything complex, but I also am a big fan of beer, midwest-emo music, and cycling. Here are my top 5 songs in the last 3 months: 
 
 
-### 🎵 My Top 5 Songs (Last 3 Months)
-
-<div id="top-tracks">Loading...</div>
-
+### 🎵 My Top 5 Songs (Last Month)
 
 <script>
   (async function() {
